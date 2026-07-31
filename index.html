@@ -34,6 +34,7 @@
     body {
       width: 100%;
       height: 100%;
+      min-height: 100%;
       margin: 0;
       overflow: hidden;
       overscroll-behavior: none;
@@ -54,8 +55,10 @@
 
     #app {
       position: relative;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      height: var(--app-height, 100dvh);
       min-height: 320px;
       isolation: isolate;
       background:
@@ -222,7 +225,7 @@
 
     .panel {
       width: min(92vw, 580px);
-      max-height: min(92vh, 760px);
+      max-height: min(calc(var(--app-height, 100dvh) - 44px), 760px);
       overflow: auto;
       padding: clamp(24px, 4vw, 38px);
       border: 1px solid var(--panel-border);
@@ -769,8 +772,8 @@
       }
 
       .icon-button {
-        width: 42px;
-        height: 42px;
+        width: 44px;
+        height: 44px;
         border-radius: 12px;
       }
 
@@ -853,11 +856,128 @@
 
     @media (max-width: 700px) and (orientation: portrait) {
       .rotate-tip {
-        display: block;
+        display: none;
       }
 
       .hint {
-        bottom: 78px;
+        bottom: max(18px, calc(env(safe-area-inset-bottom) + 10px));
+      }
+    }
+
+    @media (max-height: 560px) {
+      .overlay {
+        place-items: stretch center;
+        padding:
+          max(10px, env(safe-area-inset-top))
+          max(12px, env(safe-area-inset-right))
+          max(10px, env(safe-area-inset-bottom))
+          max(12px, env(safe-area-inset-left));
+      }
+
+      .panel,
+      .menu-panel {
+        width: min(96vw, 920px);
+        max-height: calc(var(--app-height, 100dvh) - 20px);
+        padding: 14px 18px;
+        border-radius: 20px;
+      }
+
+      .brand-mark {
+        display: none;
+      }
+
+      .brand-mark .football-mark,
+      .brand-mark .minnie-mark {
+        width: 44px;
+        height: 44px;
+      }
+
+      .eyebrow {
+        margin-bottom: 4px;
+      }
+
+      h1 {
+        font-size: clamp(1.55rem, 8vh, 2.35rem);
+      }
+
+      .lead {
+        display: none;
+      }
+
+      .theme-picker {
+        margin-bottom: 9px;
+      }
+
+      .theme-picker legend,
+      .section-title {
+        margin-bottom: 6px;
+      }
+
+      .theme-options {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      .theme-card {
+        min-height: 48px;
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 7px;
+        padding: 6px 25px 6px 7px;
+        border-radius: 12px;
+      }
+
+      .theme-card-icon,
+      .theme-card-icon svg {
+        width: 34px;
+        height: 34px;
+      }
+
+      .theme-card small,
+      .controls-note {
+        display: none;
+      }
+
+      .primary-button,
+      .secondary-button {
+        min-height: 44px;
+      }
+
+      .section-title {
+        margin-top: 9px;
+      }
+
+      .level-card {
+        min-height: 44px;
+      }
+
+      .level-card span {
+        margin-top: 2px;
+      }
+
+      .result-icon {
+        width: 58px;
+        height: 58px;
+        margin-bottom: 8px;
+        font-size: 2rem;
+      }
+
+      .result-sparks {
+        margin: 10px 0;
+      }
+
+      .result-sparks svg {
+        width: 34px;
+        height: 34px;
+      }
+
+      .result-copy {
+        margin-top: 7px;
+      }
+    }
+
+    @media (max-height: 560px) and (min-width: 520px) {
+      .level-grid {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
       }
     }
 
@@ -1088,8 +1208,15 @@
       const soundOnIcon = document.getElementById("soundOnIcon");
       const soundOffIcon = document.getElementById("soundOffIcon");
 
-      const WORLD_W = 900;
-      const WORLD_H = 600;
+      const VIEWPORT_PROFILES = Object.freeze({
+        landscape: Object.freeze({ id: "landscape", width: 900, height: 600 }),
+        portrait: Object.freeze({ id: "portrait", width: 600, height: 900 })
+      });
+      const initialViewportWidth = window.visualViewport?.width || innerWidth;
+      const initialViewportHeight = window.visualViewport?.height || innerHeight;
+      let layoutProfile = initialViewportHeight > initialViewportWidth ? "portrait" : "landscape";
+      let WORLD_W = VIEWPORT_PROFILES[layoutProfile].width;
+      let WORLD_H = VIEWPORT_PROFILES[layoutProfile].height;
       const FIXED_STEP = 1 / 120;
       const GRAVITY = 920;
       const STORAGE_KEY = "cabo-nucleo-progress-v1";
@@ -1106,7 +1233,14 @@
           nodes: [{ x: 450, y: 76 }],
           cables: [{ node: 0, length: 129 }],
           sparks: [{ x: 450, y: 292 }, { x: 450, y: 372 }, { x: 450, y: 447 }],
-          goal: { x: 450, y: 520 }
+          goal: { x: 450, y: 520 },
+          portrait: {
+            core: { x: 300, y: 190, r: 24 },
+            nodes: [{ x: 300, y: 72 }],
+            cables: [{ node: 0, length: 118 }],
+            sparks: [{ x: 300, y: 350 }, { x: 300, y: 510 }, { x: 300, y: 670 }],
+            goal: { x: 300, y: 805 }
+          }
         },
         {
           name: "Arco luminoso",
@@ -1115,7 +1249,14 @@
           nodes: [{ x: 450, y: 78 }],
           cables: [{ node: 0, length: 303 }],
           sparks: [{ x: 335, y: 333 }, { x: 510, y: 365 }, { x: 770, y: 449 }],
-          goal: { x: 780, y: 510 }
+          goal: { x: 780, y: 510 },
+          portrait: {
+            core: { x: 125, y: 270, r: 24 },
+            nodes: [{ x: 300, y: 78 }],
+            cables: [{ node: 0, length: 260 }],
+            sparks: [{ x: 245, y: 410 }, { x: 390, y: 540 }, { x: 490, y: 690 }],
+            goal: { x: 485, y: 805 }
+          }
         },
         {
           name: "Circuito duplo",
@@ -1124,7 +1265,14 @@
           nodes: [{ x: 230, y: 72 }, { x: 670, y: 72 }],
           cables: [{ node: 0, length: 265 }, { node: 1, length: 265 }],
           sparks: [{ x: 514, y: 292 }, { x: 621, y: 358 }, { x: 785, y: 440 }],
-          goal: { x: 735, y: 520 }
+          goal: { x: 735, y: 520 },
+          portrait: {
+            core: { x: 300, y: 250, r: 24 },
+            nodes: [{ x: 145, y: 78 }, { x: 455, y: 78 }],
+            cables: [{ node: 0, length: 232 }, { node: 1, length: 232 }],
+            sparks: [{ x: 350, y: 395 }, { x: 430, y: 545 }, { x: 495, y: 700 }],
+            goal: { x: 470, y: 805 }
+          }
         },
         {
           name: "Ricochete",
@@ -1134,7 +1282,15 @@
           cables: [{ node: 0, length: 125 }],
           sparks: [{ x: 432, y: 278 }, { x: 458, y: 352 }, { x: 520, y: 465 }],
           bumpers: [{ x: 355, y: 355, r: 58 }],
-          goal: { x: 575, y: 515 }
+          goal: { x: 575, y: 515 },
+          portrait: {
+            core: { x: 280, y: 190, r: 24 },
+            nodes: [{ x: 280, y: 72 }],
+            cables: [{ node: 0, length: 118 }],
+            sparks: [{ x: 280, y: 335 }, { x: 315, y: 505 }, { x: 390, y: 675 }],
+            bumpers: [{ x: 245, y: 505, r: 58 }],
+            goal: { x: 405, y: 805 }
+          }
         },
         {
           name: "Vento solar",
@@ -1144,7 +1300,15 @@
           cables: [{ node: 0, length: 123 }],
           sparks: [{ x: 305, y: 310 }, { x: 445, y: 382 }, { x: 540, y: 495 }],
           fans: [{ x: 102, y: 328, dx: 1, dy: 0, range: 570, width: 190, power: 7800 }],
-          goal: { x: 650, y: 520 }
+          goal: { x: 650, y: 520 },
+          portrait: {
+            core: { x: 155, y: 190, r: 24 },
+            nodes: [{ x: 155, y: 70 }],
+            cables: [{ node: 0, length: 120 }],
+            sparks: [{ x: 205, y: 350 }, { x: 325, y: 520 }, { x: 435, y: 690 }],
+            fans: [{ x: 62, y: 450, dx: 1, dy: 0, range: 430, width: 250, power: 7800 }],
+            goal: { x: 465, y: 805 }
+          }
         },
         {
           name: "Bolha de fluxo",
@@ -1155,7 +1319,16 @@
           sparks: [{ x: 343, y: 330 }, { x: 510, y: 348 }, { x: 650, y: 285 }],
           fans: [{ x: 95, y: 334, dx: 1, dy: 0, range: 500, width: 180, power: 6900 }],
           bubbles: [{ x: 350, y: 380, r: 66, driftX: 145 }],
-          goal: { x: 750, y: 235 }
+          goal: { x: 750, y: 235 },
+          portrait: {
+            core: { x: 150, y: 190, r: 24 },
+            nodes: [{ x: 150, y: 70 }],
+            cables: [{ node: 0, length: 120 }],
+            sparks: [{ x: 220, y: 365 }, { x: 350, y: 500 }, { x: 455, y: 385 }],
+            fans: [{ x: 60, y: 445, dx: 1, dy: 0, range: 415, width: 240, power: 6900 }],
+            bubbles: [{ x: 315, y: 535, r: 66, driftX: 115 }],
+            goal: { x: 470, y: 230 }
+          }
         },
         {
           name: "Piso elétrico",
@@ -1165,7 +1338,15 @@
           cables: [{ node: 0, length: 240 }, { node: 1, length: 244 }],
           sparks: [{ x: 510, y: 293 }, { x: 670, y: 309 }, { x: 810, y: 445 }],
           spikes: [{ x1: 0, x2: 635, y: 568 }],
-          goal: { x: 760, y: 516 }
+          goal: { x: 760, y: 516 },
+          portrait: {
+            core: { x: 290, y: 240, r: 24 },
+            nodes: [{ x: 145, y: 78 }, { x: 445, y: 78 }],
+            cables: [{ node: 0, length: 218 }, { node: 1, length: 225 }],
+            sparks: [{ x: 345, y: 405 }, { x: 430, y: 555 }, { x: 505, y: 705 }],
+            spikes: [{ x1: 0, x2: 385, y: 860 }],
+            goal: { x: 490, y: 805 }
+          }
         },
         {
           name: "Três decisões",
@@ -1179,7 +1360,19 @@
           ],
           sparks: [{ x: 350, y: 300 }, { x: 248, y: 378 }, { x: 115, y: 470 }],
           spikes: [{ x1: 305, x2: 900, y: 568 }],
-          goal: { x: 125, y: 515 }
+          goal: { x: 125, y: 515 },
+          portrait: {
+            core: { x: 300, y: 245, r: 24 },
+            nodes: [{ x: 95, y: 78 }, { x: 300, y: 78 }, { x: 505, y: 78 }],
+            cables: [
+              { node: 0, length: 265 },
+              { node: 1, length: 167 },
+              { node: 2, length: 265 }
+            ],
+            sparks: [{ x: 250, y: 410 }, { x: 175, y: 565 }, { x: 92, y: 715 }],
+            spikes: [{ x1: 225, x2: 600, y: 860 }],
+            goal: { x: 100, y: 805 }
+          }
         }
       ];
 
@@ -1368,8 +1561,10 @@
       let manualPaused = false;
       let audioContext = null;
       let muted = loadMutedPreference();
+      let fullscreenRequested = false;
+      let viewportFrame = 0;
 
-      const backgroundDots = createBackgroundDots(72);
+      let backgroundDots = createBackgroundDots(72);
 
       function loadProgress() {
         try {
@@ -1493,9 +1688,17 @@
         }));
       }
 
+      function getLevelDefinition(index) {
+        const source = levels[index];
+        const layout = layoutProfile === "portrait" ? source.portrait : null;
+        const definition = structuredCloneSafe(layout ? { ...source, ...layout } : source);
+        delete definition.portrait;
+        return definition;
+      }
+
       function initLevel(index) {
         currentLevel = Math.max(0, Math.min(levels.length - 1, index));
-        const def = structuredCloneSafe(levels[currentLevel]);
+        const def = getLevelDefinition(currentLevel);
         state = {
           elapsed: 0,
           core: {
@@ -1553,6 +1756,26 @@
         const presentation = getLevelPresentation(currentLevel);
         showHint(presentation.hint);
         announce(`Nível ${currentLevel + 1}: ${presentation.name}. ${presentation.hint}`);
+      }
+
+      function requestGameFullscreen() {
+        if (document.fullscreenElement || document.webkitFullscreenElement) return;
+        const request = app.requestFullscreen || app.webkitRequestFullscreen;
+        if (typeof request !== "function") return;
+        fullscreenRequested = true;
+        try {
+          const result = request === app.requestFullscreen
+            ? request.call(app, { navigationUI: "hide" })
+            : request.call(app);
+          result?.catch?.(() => {});
+        } catch {
+          // Fullscreen é um aprimoramento opcional; a viewport continua funcional sem ele.
+        }
+      }
+
+      function startLevelFromUserGesture(index = selectedLevel) {
+        requestGameFullscreen();
+        startLevel(index);
       }
 
       function restartLevel() {
@@ -1656,6 +1879,7 @@
           const button = document.createElement("button");
           button.type = "button";
           button.className = "level-card";
+          button.dataset.levelIndex = String(index);
           button.disabled = index > progress.unlocked;
           button.classList.toggle("is-current", index === selectedLevel);
           const earned = progress.stars[index];
@@ -1670,7 +1894,7 @@
             : `Jogar nível ${index + 1}, ${presentation.name}, ${earned} ${theme.collectiblePlural}`);
           button.addEventListener("click", () => {
             selectedLevel = index;
-            startLevel(index);
+            startLevelFromUserGesture(index);
           });
           levelGrid.appendChild(button);
         });
@@ -1705,8 +1929,28 @@
         });
       }
 
-      function resizeCanvas() {
+      function syncViewportHeight() {
+        const height = window.visualViewport?.height || innerHeight;
+        if (height > 0) document.documentElement.style.setProperty("--app-height", `${Math.round(height)}px`);
+      }
+
+      function resizeCanvas({ announceLayoutChange = true } = {}) {
+        syncViewportHeight();
         const rect = canvas.getBoundingClientRect();
+        const nextProfile = rect.height > rect.width ? "portrait" : "landscape";
+        const profileChanged = nextProfile !== layoutProfile;
+        if (profileChanged) {
+          layoutProfile = nextProfile;
+          WORLD_W = VIEWPORT_PROFILES[layoutProfile].width;
+          WORLD_H = VIEWPORT_PROFILES[layoutProfile].height;
+          backgroundDots = createBackgroundDots(72);
+          if (phase === "playing" && state) {
+            initLevel(currentLevel);
+            manualPaused = false;
+          } else if (phase === "menu" && state) {
+            initLevel(selectedLevel);
+          }
+        }
         const dpr = Math.min(devicePixelRatio || 1, 2);
         const pixelWidth = Math.max(1, Math.round(rect.width * dpr));
         const pixelHeight = Math.max(1, Math.round(rect.height * dpr));
@@ -1721,8 +1965,24 @@
           offsetY: (rect.height - WORLD_H * scale) / 2,
           width: rect.width,
           height: rect.height,
-          dpr
+          dpr,
+          profile: layoutProfile,
+          worldWidth: WORLD_W,
+          worldHeight: WORLD_H
         };
+        if (profileChanged && phase === "playing" && announceLayoutChange) {
+          showHint("Tela ajustada. A tentativa foi reiniciada para esta orientação.");
+          announce("Orientação alterada. Tentativa reiniciada no mesmo nível.");
+        }
+        syncTestState();
+      }
+
+      function queueViewportResize() {
+        cancelAnimationFrame(viewportFrame);
+        viewportFrame = requestAnimationFrame(() => {
+          resizeCanvas();
+          viewportFrame = requestAnimationFrame(() => resizeCanvas({ announceLayoutChange: false }));
+        });
       }
 
       function screenToWorld(clientX, clientY) {
@@ -4275,6 +4535,22 @@
           theme: themeId,
           visuals: getTheme().visuals,
           level: currentLevel,
+          viewport: {
+            profile: layoutProfile,
+            width: Number(view.width.toFixed(3)),
+            height: Number(view.height.toFixed(3)),
+            worldWidth: WORLD_W,
+            worldHeight: WORLD_H,
+            scale: Number(view.scale.toFixed(6)),
+            offsetX: Number(view.offsetX.toFixed(3)),
+            offsetY: Number(view.offsetY.toFixed(3)),
+            dpr: view.dpr
+          },
+          fullscreen: {
+            requested: fullscreenRequested,
+            active: Boolean(document.fullscreenElement || document.webkitFullscreenElement),
+            supported: Boolean(app.requestFullscreen || app.webkitRequestFullscreen)
+          },
           frameCount,
           stars: state.stars,
           core: {
@@ -4342,7 +4618,7 @@
           cutCable(Number(event.key) - 1);
           event.preventDefault();
         } else if (event.code === "Space" && !event.repeat) {
-          if (phase === "menu") startLevel(selectedLevel);
+          if (phase === "menu") startLevelFromUserGesture(selectedLevel);
           else if (phase === "playing" && state?.core.bubbled) popBubble();
           else if (phase === "won") nextLevel();
           else if (phase === "lost") restartLevel();
@@ -4373,18 +4649,27 @@
       canvas.addEventListener("pointerup", onPointerUp, { passive: false });
       canvas.addEventListener("pointercancel", onPointerUp, { passive: false });
       window.addEventListener("keydown", onKeyDown);
-      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("resize", queueViewportResize);
+      window.addEventListener("orientationchange", queueViewportResize);
+      window.visualViewport?.addEventListener("resize", queueViewportResize);
+      window.visualViewport?.addEventListener("scroll", queueViewportResize);
+      document.addEventListener("fullscreenchange", queueViewportResize);
+      document.addEventListener("webkitfullscreenchange", queueViewportResize);
+      new ResizeObserver(queueViewportResize).observe(app);
       document.addEventListener("visibilitychange", () => {
         lastFrame = performance.now();
         accumulator = 0;
       });
 
-      document.getElementById("playButton").addEventListener("click", () => startLevel(selectedLevel));
+      document.getElementById("playButton").addEventListener("click", () => startLevelFromUserGesture(selectedLevel));
       document.getElementById("restartButton").addEventListener("click", restartLevel);
       document.getElementById("menuButton").addEventListener("click", showMenu);
       document.getElementById("retryButton").addEventListener("click", restartLevel);
       document.getElementById("resultMenuButton").addEventListener("click", showMenu);
-      document.getElementById("nextButton").addEventListener("click", nextLevel);
+      document.getElementById("nextButton").addEventListener("click", () => {
+        requestGameFullscreen();
+        nextLevel();
+      });
       soundButton.addEventListener("click", toggleSound);
       themeButtons.forEach((button) => {
         button.addEventListener("click", () => {
@@ -4404,6 +4689,22 @@
               theme: themeId,
               visuals: getTheme().visuals,
               level: currentLevel,
+              viewport: {
+                profile: layoutProfile,
+                width: view.width,
+                height: view.height,
+                worldWidth: WORLD_W,
+                worldHeight: WORLD_H,
+                scale: view.scale,
+                offsetX: view.offsetX,
+                offsetY: view.offsetY,
+                dpr: view.dpr
+              },
+              fullscreen: {
+                requested: fullscreenRequested,
+                active: Boolean(document.fullscreenElement || document.webkitFullscreenElement),
+                supported: Boolean(app.requestFullscreen || app.webkitRequestFullscreen)
+              },
               frameCount,
               stars: state?.stars || 0,
               core: state ? {

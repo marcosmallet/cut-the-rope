@@ -10,8 +10,9 @@ Cabo & Núcleo é um game simples onde o jogador deve cortar cabos para guiar um
 
 1. Abra o arquivo `index.html` em um navegador moderno.
 2. No menu, escolha um tema e um nível.
-3. Use mouse ou toque para arrastar e cortar cabos na tela.
-4. Recolha faíscas e leve o núcleo até a área de destino.
+3. Ao iniciar, o jogo solicita tela cheia quando o navegador oferece esse recurso.
+4. Use mouse ou toque para arrastar e cortar cabos na tela.
+5. Recolha faíscas e leve o núcleo até a área de destino.
 
 ## Controles
 
@@ -24,11 +25,14 @@ Cabo & Núcleo é um game simples onde o jogador deve cortar cabos para guiar um
 
 - 7 níveis com objetivos variados
 - Três temas: Oficina Celeste, Copa do Canarinho e Mundo da Minnie
-- Efeitos visuais responsivos para desktop e mobile
+- Palcos próprios para retrato e paisagem em celulares e tablets
+- Tela cheia com fallback automático para toda a viewport disponível
+- Suporte a safe areas, barras móveis do navegador e telas de alta densidade
 - Salva progresso e tema escolhido usando `localStorage`
 
 ## Observações
 
 - O jogo é executado inteiramente no navegador.
 - Não há necessidade de servidor ou instalação adicional.
-- Para melhores resultados, jogue em tela cheia ou no modo paisagem em dispositivos móveis.
+- O jogo funciona em retrato e paisagem. Se o aparelho for girado durante uma partida, a tentativa atual é reiniciada no mesmo nível para preservar a física.
+- Em navegadores que não permitem fullscreen, o jogo continua ocupando toda a área útil disponível.
