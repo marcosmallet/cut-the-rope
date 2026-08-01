@@ -2424,7 +2424,6 @@
           drawNodes(time);
           drawCore(time);
           drawCanaryForeground(time);
-          drawMinnieForeground(time);
           drawParticles();
           drawSwipeTrails();
           // Keep collectibles legible above every theme's receiver silhouette and effects.
@@ -3539,69 +3538,74 @@
       }
 
       function drawCanaryReferenceArms(happy, scared, time) {
-        const feather = ctx.createLinearGradient(-58, -6, 98, 61);
-        feather.addColorStop(0, "#f1c65a");
-        feather.addColorStop(0.56, "#d5a13b");
-        feather.addColorStop(1, "#a87022");
-        const handShift = scared ? 5 : happy ? -2 : Math.sin(time * 1.7) * 1.2;
+        const wingLift = scared
+          ? -7
+          : happy
+            ? -18
+            : Math.sin(time * 1.7) * 1.2;
 
-        ctx.save();
-        ctx.fillStyle = feather;
-        ctx.strokeStyle = "#855a1f";
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(-3, -13);
-        ctx.bezierCurveTo(-23, -16, -44, -2 + handShift, -53, 16 + handShift);
-        ctx.bezierCurveTo(-60, 31 + handShift, -49, 47 + handShift, -33, 49 + handShift);
-        ctx.bezierCurveTo(-15, 50 + handShift, 2, 31, 9, 13);
-        ctx.bezierCurveTo(11, 1, 8, -9, -3, -13);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
+        function drawWing(side) {
+          ctx.save();
+          ctx.translate(35, 0);
+          ctx.scale(side, 1);
 
-        ctx.strokeStyle = "rgba(102, 63, 13, 0.25)";
-        ctx.lineWidth = 1.5;
-        for (let i = 0; i < 4; i++) {
+          const feather = ctx.createLinearGradient(30, -10, 90, 62);
+          feather.addColorStop(0, "#f1c65a");
+          feather.addColorStop(0.56, "#d5a13b");
+          feather.addColorStop(1, "#a87022");
+          ctx.fillStyle = feather;
+          ctx.strokeStyle = "#855a1f";
+          ctx.lineWidth = 3.4;
+          ctx.shadowColor = "rgba(42, 24, 5, 0.28)";
+          ctx.shadowBlur = 7;
           ctx.beginPath();
-          ctx.moveTo(-45 + i * 5, 17 + handShift);
-          ctx.quadraticCurveTo(-28, 25 + i * 5 + handShift, -11, 17 + i * 4);
+          ctx.moveTo(34, -13);
+          ctx.bezierCurveTo(56, -16 + wingLift * 0.35, 81, -1 + wingLift, 86, 19 + wingLift);
+          ctx.bezierCurveTo(91, 38 + wingLift, 80, 57 + wingLift, 63, 61 + wingLift);
+          ctx.bezierCurveTo(49, 64 + wingLift * 0.45, 39, 55, 37, 41);
+          ctx.bezierCurveTo(34, 24, 29, 3, 34, -13);
+          ctx.closePath();
+          ctx.fill();
           ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          const outerFeathers = ctx.createLinearGradient(47, 0, 84, 54);
+          outerFeathers.addColorStop(0, "#edc45c");
+          outerFeathers.addColorStop(1, "#ad731f");
+          ctx.fillStyle = outerFeathers;
+          ctx.strokeStyle = "#79501a";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(48, -2 + wingLift * 0.35);
+          ctx.quadraticCurveTo(72, 3 + wingLift, 80, 22 + wingLift);
+          ctx.quadraticCurveTo(73, 39 + wingLift, 56, 49 + wingLift);
+          ctx.quadraticCurveTo(64, 27 + wingLift, 48, -2 + wingLift * 0.35);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.strokeStyle = "rgba(78, 45, 9, 0.42)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(70, 17 + wingLift);
+          ctx.quadraticCurveTo(79, 28 + wingLift, 71, 43 + wingLift);
+          ctx.moveTo(61, 12 + wingLift * 0.8);
+          ctx.quadraticCurveTo(72, 28 + wingLift, 63, 48 + wingLift);
+          ctx.moveTo(52, 8 + wingLift * 0.55);
+          ctx.quadraticCurveTo(63, 27 + wingLift, 55, 46 + wingLift);
+          ctx.stroke();
+
+          ctx.strokeStyle = "rgba(255, 229, 128, 0.64)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(43, -5);
+          ctx.quadraticCurveTo(63, -5 + wingLift * 0.7, 77, 14 + wingLift);
+          ctx.stroke();
+          ctx.restore();
         }
 
-        ctx.fillStyle = feather;
-        ctx.strokeStyle = "#855a1f";
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(72, -14);
-        ctx.bezierCurveTo(91, -10, 98, 8, 95, 31);
-        ctx.bezierCurveTo(94, 51, 87, 64, 77, 65);
-        ctx.bezierCurveTo(65, 64, 65, 51, 69, 37);
-        ctx.bezierCurveTo(72, 20, 66, 0, 72, -14);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#d9aa43";
-        ctx.strokeStyle = "#8a631f";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(67, -19);
-        ctx.quadraticCurveTo(86, -18, 94, -2);
-        ctx.lineTo(89, 18);
-        ctx.quadraticCurveTo(77, 9, 68, 13);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.strokeStyle = "rgba(102, 63, 13, 0.26)";
-        ctx.lineWidth = 1.4;
-        for (let i = 0; i < 4; i++) {
-          ctx.beginPath();
-          ctx.moveTo(76 + i * 3, 30);
-          ctx.quadraticCurveTo(85 + i, 42, 80 + i, 57);
-          ctx.stroke();
-        }
-        ctx.restore();
+        drawWing(-1);
+        drawWing(1);
       }
 
       function drawCanaryJerseyDetails() {
@@ -3745,16 +3749,6 @@
         ctx.stroke();
 
         drawMinnieBow(time, scared);
-
-        ctx.strokeStyle = "#080708";
-        ctx.lineWidth = 21;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.moveTo(12, 8);
-        ctx.quadraticCurveTo(-6, 9, -14, 21);
-        ctx.moveTo(99, 13);
-        ctx.quadraticCurveTo(119, 30, 115, 54);
-        ctx.stroke();
 
         ctx.fillStyle = "#080708";
         ctx.strokeStyle = "#171116";
@@ -3986,9 +3980,6 @@
         ctx.quadraticCurveTo(96, -50, 103, -43);
         ctx.stroke();
 
-        drawMinnieReceivingPalm(scared);
-        drawMinnieFreeGlove(happy, scared);
-
         if (happy) {
           drawMagicHeartAt(0, 2, 24, -0.04);
           ctx.save();
@@ -4096,55 +4087,124 @@
       }
 
       function drawMinnieReceivingPalm(scared) {
-        const open = scared ? 5 : 0;
-        ctx.fillStyle = "#fffdf8";
-        ctx.strokeStyle = "#151015";
-        ctx.lineWidth = 4.2;
-        ctx.beginPath();
-        ctx.ellipse(-9 - open, 8, 18, 25, -0.34, 0, Math.PI * 2);
+        const tense = scared ? 2 : 0;
+        const cuff = ctx.createLinearGradient(18, 37, 38, 56);
+        cuff.addColorStop(0, "#ffffff");
+        cuff.addColorStop(0.62, "#eeeeea");
+        cuff.addColorStop(1, "#bfc0bd");
+        ctx.fillStyle = cuff;
+        ctx.strokeStyle = "#171216";
+        ctx.lineWidth = 3.4;
+        roundedRectPath(ctx, 17, 36, 21, 20, 7);
         ctx.fill();
         ctx.stroke();
 
-        ctx.strokeStyle = "rgba(33, 27, 31, 0.58)";
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.arc(-12 - open, 5, 11, Math.PI * 1.15, Math.PI * 1.72);
-        ctx.moveTo(-14 - open, 14);
-        ctx.quadraticCurveTo(-7 - open, 20, 1 - open, 19);
-        ctx.moveTo(-20 - open, -1);
-        ctx.quadraticCurveTo(-13 - open, 2, -7 - open, 0);
-        ctx.moveTo(-21 - open, 7);
-        ctx.quadraticCurveTo(-13 - open, 10, -5 - open, 7);
-        ctx.stroke();
-      }
-
-      function drawMinnieFreeGlove(happy, scared) {
-        const lift = scared ? -20 : happy ? -7 : 0;
-        ctx.fillStyle = "#fffdf8";
+        const glove = ctx.createRadialGradient(10, 2, 2, 24, 18, 53);
+        glove.addColorStop(0, "#ffffff");
+        glove.addColorStop(0.66, "#f7f7f3");
+        glove.addColorStop(1, "#c8c9c6");
+        ctx.fillStyle = glove;
         ctx.strokeStyle = "#151015";
-        ctx.lineWidth = 4.2;
+        ctx.lineWidth = 3.6;
+        ctx.lineJoin = "round";
         ctx.beginPath();
-        ctx.moveTo(110, 45 + lift);
-        ctx.bezierCurveTo(102, 36 + lift, 92, 37 + lift, 87, 45 + lift);
-        ctx.bezierCurveTo(70, 42 + lift, 49, 43 + lift, 31, 49 + lift);
-        ctx.bezierCurveTo(24, 52 + lift, 22, 61 + lift, 29, 65 + lift);
-        ctx.bezierCurveTo(44, 72 + lift, 69, 68 + lift, 89, 63 + lift);
-        ctx.bezierCurveTo(102, 61 + lift, 116, 57 + lift, 110, 45 + lift);
+        ctx.moveTo(14, 43);
+        ctx.bezierCurveTo(6, 38, 2, 29, 7, 23);
+        ctx.bezierCurveTo(1, 16, 4, 8 - tense, 10, 10 - tense);
+        ctx.bezierCurveTo(5, 2, 10, -4 - tense, 16, 1 - tense);
+        ctx.bezierCurveTo(14, -8, 22, -12 - tense, 26, -4 - tense);
+        ctx.bezierCurveTo(29, -11, 37, -10 - tense, 39, -2 - tense);
+        ctx.bezierCurveTo(45, -4, 49, 3, 45, 9);
+        ctx.bezierCurveTo(50, 14, 48, 23, 43, 28);
+        ctx.bezierCurveTo(39, 37, 33, 44, 25, 47);
+        ctx.bezierCurveTo(21, 49, 16, 47, 14, 43);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
-        ctx.strokeStyle = "rgba(33, 27, 31, 0.62)";
-        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = "rgba(42, 35, 40, 0.62)";
+        ctx.lineWidth = 1.8;
+        ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.moveTo(35, 54 + lift);
-        ctx.quadraticCurveTo(57, 51 + lift, 82, 54 + lift);
-        ctx.moveTo(38, 61 + lift);
-        ctx.quadraticCurveTo(59, 58 + lift, 80, 60 + lift);
-        ctx.moveTo(88, 46 + lift);
-        ctx.quadraticCurveTo(96, 48 + lift, 103, 53 + lift);
-        ctx.moveTo(91, 51 + lift);
-        ctx.quadraticCurveTo(99, 55 + lift, 105, 55 + lift);
+        ctx.moveTo(11, 10);
+        ctx.quadraticCurveTo(15, 15, 17, 22);
+        ctx.moveTo(17, 1);
+        ctx.quadraticCurveTo(21, 8, 22, 17);
+        ctx.moveTo(27, -3);
+        ctx.quadraticCurveTo(31, 6, 30, 15);
+        ctx.moveTo(38, 0);
+        ctx.quadraticCurveTo(41, 8, 38, 17);
+        ctx.moveTo(14, 31);
+        ctx.quadraticCurveTo(26, 39, 40, 30);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(255,255,255,0.9)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(8, 20);
+        ctx.quadraticCurveTo(7, 12, 12, 8);
+        ctx.stroke();
+      }
+
+      function drawMinnieFreeGlove(happy, scared) {
+        const settle = happy ? -2 : 0;
+        const cuff = ctx.createLinearGradient(82, 47, 104, 69);
+        cuff.addColorStop(0, "#ffffff");
+        cuff.addColorStop(0.62, "#eeeeea");
+        cuff.addColorStop(1, "#bfc0bd");
+        ctx.fillStyle = cuff;
+        ctx.strokeStyle = "#171216";
+        ctx.lineWidth = 3.4;
+        roundedRectPath(ctx, 82, 47 + settle, 22, 21, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        const glove = ctx.createRadialGradient(30, 42 + settle, 3, 64, 59 + settle, 58);
+        glove.addColorStop(0, "#ffffff");
+        glove.addColorStop(0.66, "#f7f7f3");
+        glove.addColorStop(1, "#c8c9c6");
+        ctx.fillStyle = glove;
+        ctx.strokeStyle = "#151015";
+        ctx.lineWidth = 3.6;
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(94, 45 + settle);
+        ctx.bezierCurveTo(103, 48 + settle, 106, 57 + settle, 100, 64 + settle);
+        ctx.bezierCurveTo(96, 72 + settle, 87, 76 + settle, 78, 73 + settle);
+        ctx.bezierCurveTo(64, 81 + settle, 47, 83 + settle, 37, 77 + settle);
+        ctx.bezierCurveTo(28, 79 + settle, 21, 74 + settle, 24, 68 + settle);
+        ctx.bezierCurveTo(16, 66 + settle, 14, 59 + settle, 20, 55 + settle);
+        ctx.bezierCurveTo(14, 49 + settle, 21, 43 + settle, 28, 46 + settle);
+        ctx.bezierCurveTo(24, 40 + settle, 32, 36 + settle, 38, 41 + settle);
+        ctx.bezierCurveTo(39, 34 + settle, 48, 33 + settle, 52, 40 + settle);
+        ctx.bezierCurveTo(57, 34 + settle, 65, 35 + settle, 67, 42 + settle);
+        ctx.bezierCurveTo(75, 37 + settle, 84, 38 + settle, 86, 44 + settle);
+        ctx.bezierCurveTo(89, 44 + settle, 92, 44 + settle, 94, 45 + settle);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(42, 35, 40, 0.62)";
+        ctx.lineWidth = 1.8;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(27, 47 + settle);
+        ctx.quadraticCurveTo(34, 52 + settle, 39, 59 + settle);
+        ctx.moveTo(38, 41 + settle);
+        ctx.quadraticCurveTo(45, 48 + settle, 48, 57 + settle);
+        ctx.moveTo(52, 40 + settle);
+        ctx.quadraticCurveTo(58, 47 + settle, 58, 56 + settle);
+        ctx.moveTo(67, 42 + settle);
+        ctx.quadraticCurveTo(71, 49 + settle, 69, 57 + settle);
+        ctx.moveTo(70, 66 + settle);
+        ctx.quadraticCurveTo(82, 59 + settle, 95, 62 + settle);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(255,255,255,0.9)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(20, 57 + settle);
+        ctx.quadraticCurveTo(18, 51 + settle, 24, 48 + settle);
         ctx.stroke();
       }
 
@@ -4161,23 +4221,37 @@
         ctx.save();
         ctx.translate(goal.x, goal.y + bob);
         ctx.scale(facing, 1);
-        ctx.strokeStyle = "#fffdf8";
-        ctx.lineWidth = 8.5;
         ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#171216";
+        ctx.lineWidth = 11;
         ctx.beginPath();
-        ctx.moveTo(-24, -8);
-        ctx.quadraticCurveTo(-30, 3, -25, 15);
-        ctx.moveTo(-21, 18);
-        ctx.quadraticCurveTo(-13, 27, -2, 30);
+        ctx.moveTo(9, -7);
+        ctx.quadraticCurveTo(19, 0, 20, 12);
+        ctx.moveTo(16, -11);
+        ctx.quadraticCurveTo(27, -2, 26, 11);
+        ctx.moveTo(23, -8);
+        ctx.quadraticCurveTo(33, 1, 30, 13);
         ctx.stroke();
 
-        ctx.strokeStyle = "rgba(34, 27, 32, 0.58)";
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#fffdf8";
+        ctx.lineWidth = 7;
         ctx.beginPath();
-        ctx.moveTo(-25, -7);
-        ctx.quadraticCurveTo(-30, 3, -26, 13);
-        ctx.moveTo(-19, 19);
-        ctx.quadraticCurveTo(-12, 26, -3, 28);
+        ctx.moveTo(9, -7);
+        ctx.quadraticCurveTo(19, 0, 20, 12);
+        ctx.moveTo(16, -11);
+        ctx.quadraticCurveTo(27, -2, 26, 11);
+        ctx.moveTo(23, -8);
+        ctx.quadraticCurveTo(33, 1, 30, 13);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(34, 27, 32, 0.5)";
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(17, -4);
+        ctx.quadraticCurveTo(21, 2, 21, 8);
+        ctx.moveTo(24, -5);
+        ctx.quadraticCurveTo(28, 1, 27, 8);
         ctx.stroke();
         ctx.restore();
       }
