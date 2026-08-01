@@ -24,7 +24,7 @@ Cabo & Núcleo é um game simples onde o jogador deve cortar cabos para guiar um
 ## Recursos
 
 - 7 níveis com objetivos variados
-- Três temas: Oficina Celeste, Copa do Canarinho e Mundo da Minnie
+- Três temas: Oficina Celeste, Copa do Canarinho e Mundo da Luma
 - Palcos próprios para retrato e paisagem em celulares e tablets
 - Tela cheia com fallback automático para toda a viewport disponível
 - Suporte a safe areas, barras móveis do navegador e telas de alta densidade

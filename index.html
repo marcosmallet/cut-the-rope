@@ -1163,7 +1163,7 @@
                 </svg>
               </span>
               <span>
-                <strong>Mundo da Minnie</strong>
+                <strong>Mundo da Luma</strong>
                 <small>Laços, corações e carinho</small>
               </span>
             </button>
@@ -1248,6 +1248,10 @@
       const STORAGE_KEY = "cabo-nucleo-progress-v1";
       const THEME_STORAGE_KEY = "cabo-nucleo-theme-v1";
       const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const CHARACTER_SPRITES = Object.freeze({
+        football: loadCharacterSprite("assets/characters/canarinho-sheet.png"),
+        minnie: loadCharacterSprite("assets/characters/luma-sheet.png")
+      });
       const searchParams = new URLSearchParams(location.search);
       const testMode = searchParams.get("test") === "1";
 
@@ -1505,16 +1509,16 @@
         },
         minnie: {
           id: "minnie",
-          visuals: { payload: "heart", receiver: "minnie", scene: "heart-boutique" },
+          visuals: { payload: "heart", receiver: "luma", scene: "heart-boutique" },
           marks: { filled: "♥", empty: "♡" },
-          pageTitle: "Corações da Minnie — Jogo de Física",
+          pageTitle: "Corações da Luma — Jogo de Física",
           themeColor: "#b20d49",
           collectibleIconPath: "M16 28.2 4.5 17.4C-1.9 11.4 2.2 3.7 9.2 3.7c3.1 0 5.5 1.6 6.8 4 1.3-2.4 3.7-4 6.8-4 7 0 11.1 7.7 4.7 13.7L16 28.2Z",
-          eyebrow: "Mundo da Minnie",
-          titleHtml: 'Coração <span class="amp">&amp;</span> Minnie',
-          lead: "Corte as fitas, colecione os corações e leve o Coração-Mágico até a Minnie. Prepare uma surpresa cheia de laços e carinho!",
+          eyebrow: "Mundo da Luma",
+          titleHtml: 'Coração <span class="amp">&amp;</span> Luma',
+          lead: "Corte as fitas, colecione os corações e leve o Coração-Mágico até a Luma. Prepare uma surpresa cheia de laços e carinho!",
           controls: "Mouse ou toque: deslize para cortar · R: reiniciar · 1–3: cortar uma fita · M: som",
-          canvasAria: "Área do jogo da Minnie. Deslize sobre as fitas para cortá-las e levar o Coração-Mágico até a Minnie. Pressione R para reiniciar.",
+          canvasAria: "Área do jogo da Luma. Deslize sobre as fitas para cortá-las e levar o Coração-Mágico até a Luma. Pressione R para reiniciar.",
           collectibleSingular: "coração",
           collectiblePlural: "corações",
           cableSingular: "Fita",
@@ -1527,10 +1531,10 @@
           fallFailure: "O Coração-Mágico caiu para fora da festa.",
           resultWinEyebrow: "Surpresa entregue",
           resultFailEyebrow: "Coração perdido",
-          resultWinTitle: "Minnie adorou!",
+          resultWinTitle: "Luma adorou!",
           resultFailTitle: "Oh, não!",
           resultPerfect: "Carinho perfeito! Os três corações chegaram junto com o presente.",
-          resultPartial: (count) => `A Minnie recebeu o Coração-Mágico com ${count} de 3 corações.`,
+          resultPartial: (count) => `A Luma recebeu o Coração-Mágico com ${count} de 3 corações.`,
           resultFailure: "Ajuste o momento dos cortes e tente outra surpresa.",
           levelNames: [
             "Primeiro carinho",
@@ -1546,9 +1550,9 @@
             "Deslize sobre a fita para soltar o coração",
             "Espere o balanço e corte na hora do carinho",
             "Cada fita muda a direção da surpresa",
-            "Use o rebatedor para aproximar o coração da Minnie",
+            "Use o rebatedor para aproximar o coração da Luma",
             "A brisa empurra o coração pela festa",
-            "Estoure a bolha perto das luvas da Minnie",
+            "Estoure a bolha perto das luvas da Luma",
             "Balance até a área segura antes de soltar",
             "Escolha as fitas certas e entregue a surpresa"
           ]
@@ -2770,7 +2774,7 @@
         ctx.fillStyle = "#fff4f8";
         ctx.font = "900 16px Trebuchet MS, sans-serif";
         ctx.textAlign = "left";
-        ctx.fillText("MINNIE", 48, 77);
+        ctx.fillText("LUMA", 48, 77);
         ctx.fillStyle = "#ff7fa8";
         ctx.font = "700 10px Trebuchet MS, sans-serif";
         ctx.fillText(`CARINHO ${String(currentLevel + 1).padStart(2, "0")}`, 48, 98);
@@ -3056,6 +3060,59 @@
         }
       }
 
+      function loadCharacterSprite(src) {
+        const image = new Image();
+        const sprite = { image, ready: false, failed: false };
+        image.decoding = "async";
+        image.addEventListener("load", () => {
+          sprite.ready = true;
+        }, { once: true });
+        image.addEventListener("error", () => {
+          sprite.failed = true;
+        }, { once: true });
+        image.src = src;
+        return sprite;
+      }
+
+      function drawCharacterSprite(spriteId, time) {
+        const sprite = CHARACTER_SPRITES[spriteId];
+        if (!sprite?.ready || !sprite.image.naturalWidth || !state) return false;
+
+        const pose = phase === "won" ? 2 : phase === "lost" ? 1 : 0;
+        const frameWidth = sprite.image.naturalWidth / 3;
+        const sourceX = pose * frameWidth;
+        const goal = state.goal;
+        const bob = reducedMotion ? 0 : Math.sin(time * 1.95 + currentLevel) * 1.4;
+        const tremble = phase === "lost" && !reducedMotion ? Math.sin(time * 18) * 1.1 : 0;
+        const isCanary = spriteId === "football";
+        const destinationHeight = isCanary ? 300 : 292;
+        const destinationWidth = destinationHeight * frameWidth / sprite.image.naturalHeight;
+        const anchorX = isCanary ? 0.53 : 0.72;
+        const anchorY = isCanary ? 0.55 : 0.54;
+        const facing = isCanary || goal.x > WORLD_W / 2 ? 1 : -1;
+
+        ctx.save();
+        ctx.translate(goal.x + tremble, goal.y + bob);
+        ctx.scale(facing, 1);
+        ctx.shadowColor = phase === "won"
+          ? isCanary ? "rgba(255, 228, 92, 0.42)" : "rgba(255, 80, 135, 0.45)"
+          : "rgba(0, 0, 0, 0.22)";
+        ctx.shadowBlur = phase === "won" ? 20 : 7;
+        ctx.drawImage(
+          sprite.image,
+          sourceX,
+          0,
+          frameWidth,
+          sprite.image.naturalHeight,
+          -destinationWidth * anchorX,
+          -destinationHeight * anchorY,
+          destinationWidth,
+          destinationHeight
+        );
+        ctx.restore();
+        return true;
+      }
+
       function drawRobot(time) {
         if (themeId === "football") {
           drawCanary(time);
@@ -3190,6 +3247,7 @@
       }
 
       function drawCanary(time) {
+        if (drawCharacterSprite("football", time)) return;
         const goal = state.goal;
         const core = state.core;
         const dx = Math.max(-5, Math.min(5, (core.x - goal.x) / 52));
@@ -3657,6 +3715,7 @@
 
       function drawCanaryForeground(time) {
         if (themeId !== "football" || !state) return;
+        if (CHARACTER_SPRITES.football.ready) return;
         const goal = state.goal;
         const core = state.core;
         const happy = phase === "won";
@@ -3688,6 +3747,7 @@
       }
 
       function drawMinnie(time) {
+        if (drawCharacterSprite("minnie", time)) return;
         const goal = state.goal;
         const core = state.core;
         const facing = goal.x > 600 ? -1 : 1;
@@ -4210,6 +4270,7 @@
 
       function drawMinnieForeground(time) {
         if (themeId !== "minnie" || !state) return;
+        if (CHARACTER_SPRITES.minnie.ready) return;
         const goal = state.goal;
         const core = state.core;
         const happy = phase === "won";
