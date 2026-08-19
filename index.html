@@ -639,6 +639,25 @@
       gap: 10px;
     }
 
+    .progress-summary {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .progress-summary strong {
+      color: var(--cyan);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+
     .section-title {
       margin: 20px 0 12px;
       color: var(--muted);
@@ -749,6 +768,41 @@
       line-height: 1.5;
     }
 
+    .pause-overlay {
+      z-index: 12;
+      background: rgba(2, 10, 18, 0.48);
+    }
+
+    .pause-panel {
+      width: min(88vw, 430px);
+      padding: clamp(26px, 5vw, 38px);
+    }
+
+    .pause-mark {
+      width: 74px;
+      height: 74px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      border: 1px solid rgba(100, 237, 240, 0.34);
+      border-radius: 24px;
+      color: var(--cyan);
+      background: rgba(100, 237, 240, 0.1);
+      box-shadow: 0 0 32px rgba(100, 237, 240, 0.14), inset 0 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .pause-mark svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+    }
+
+    .pause-copy {
+      margin: 12px auto 22px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
     .hint {
       position: absolute;
       z-index: 4;
@@ -775,6 +829,70 @@
     .hint.is-hidden {
       opacity: 0;
       transform: translate(-50%, 12px);
+    }
+
+    .cable-controls {
+      position: absolute;
+      z-index: 6;
+      left: max(12px, env(safe-area-inset-left));
+      bottom: max(18px, calc(env(safe-area-inset-bottom) + 10px));
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border: 1px solid rgba(134, 226, 232, 0.18);
+      border-radius: 14px;
+      background: rgba(7, 22, 39, 0.72);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .cable-controls.is-hidden {
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .cable-controls::before {
+      content: "Cortar";
+      margin-right: 2px;
+      color: var(--muted);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .cable-control-button {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(134, 226, 232, 0.2);
+      border-radius: 9px;
+      color: var(--ink);
+      background: rgba(124, 151, 181, 0.14);
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+    }
+
+    .cable-control-button:hover:not(:disabled),
+    .cable-control-button:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      background: rgba(44, 103, 113, 0.58);
+    }
+
+    .cable-control-button:disabled {
+      color: rgba(156, 176, 201, 0.38);
+      background: rgba(124, 151, 181, 0.06);
+      cursor: default;
     }
 
     .rotate-tip {
@@ -835,6 +953,11 @@
       .hud-spark {
         width: 16px;
         height: 16px;
+      }
+
+      .cable-controls {
+        left: max(8px, env(safe-area-inset-left));
+        bottom: max(12px, calc(env(safe-area-inset-bottom) + 8px));
       }
 
       .panel {
@@ -901,6 +1024,78 @@
 
       .level-card {
         min-height: 56px;
+      }
+
+      .progress-summary {
+        gap: 5px 10px;
+        font-size: 0.62rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .hud {
+        gap: 4px;
+      }
+
+      .hud-group {
+        gap: 4px;
+      }
+
+      .icon-button {
+        width: 40px;
+        height: 40px;
+      }
+
+      .spark-tray {
+        padding-inline: 7px;
+      }
+
+      .cable-controls {
+        padding: 5px 6px;
+      }
+
+      .cable-control-button {
+        width: 30px;
+        height: 30px;
+      }
+    }
+
+    @media (max-width: 380px) and (max-height: 600px) {
+      .menu-panel {
+        padding: 16px 12px;
+      }
+
+      .menu-panel .brand-mark {
+        width: 62px;
+        height: 62px;
+        margin-bottom: 5px;
+      }
+
+      .menu-panel .lead {
+        margin: 7px auto 9px;
+        font-size: 0.82rem;
+        line-height: 1.35;
+      }
+
+      .menu-panel .theme-picker {
+        margin-bottom: 8px;
+      }
+
+      .menu-panel .theme-card {
+        min-height: 56px;
+      }
+
+      .menu-panel .section-title {
+        margin-top: 11px;
+        margin-bottom: 7px;
+      }
+
+      .menu-panel .controls-note {
+        display: none;
+      }
+
+      .cable-controls {
+        bottom: max(68px, calc(env(safe-area-inset-bottom) + 58px));
       }
     }
 
@@ -1023,6 +1218,20 @@
       .result-copy {
         margin-top: 7px;
       }
+
+      .pause-mark {
+        width: 58px;
+        height: 58px;
+        margin-bottom: 10px;
+      }
+
+      .pause-panel {
+        padding: 20px 18px;
+      }
+
+      .pause-copy {
+        margin: 8px auto 14px;
+      }
     }
 
     @media (max-height: 560px) and (min-width: 520px) {
@@ -1088,12 +1297,17 @@
           <svg id="soundOnIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"></path><path d="M16 9a4 4 0 0 1 0 6"></path><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"></path></svg>
           <svg id="soundOffIcon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 9v6h4l5 4V5L8 9H4Z"></path><path d="m17 9 5 5"></path><path d="m22 9-5 5"></path></svg>
         </button>
+        <button id="pauseButton" class="icon-button" type="button" aria-label="Pausar jogo" title="Pausar (P ou Esc)">
+          <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M17 5v14"></path></svg>
+          <svg id="resumeIcon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="m8 5 11 7-11 7Z"></path></svg>
+        </button>
         <button id="restartButton" class="icon-button" type="button" aria-label="Reiniciar nível" title="Reiniciar (R)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M19 12a7 7 0 1 0-2 5"></path></svg>
         </button>
       </div>
     </header>
 
+    <nav id="cableControls" class="cable-controls is-hidden" aria-label="Controles rápidos dos cabos"></nav>
     <div id="hint" class="hint is-hidden" aria-hidden="true"></div>
     <div class="rotate-tip" aria-hidden="true">↻ Melhor experiência na horizontal</div>
 
@@ -1222,6 +1436,7 @@
         <div class="menu-actions">
           <button id="playButton" class="primary-button" type="button">Jogar agora</button>
         </div>
+        <p id="progressSummary" class="progress-summary" aria-live="polite"></p>
         <p class="section-title">Selecionar nível</p>
         <div id="levelGrid" class="level-grid" aria-label="Níveis"></div>
         <p id="controlsNote" class="controls-note">Mouse ou toque: deslize para cortar · R: reiniciar · 1–3: cortar um cabo · M: som</p>
@@ -1243,6 +1458,22 @@
           <button id="nextButton" class="primary-button" type="button">Próximo nível</button>
           <button id="retryButton" class="secondary-button" type="button">Tentar de novo</button>
           <button id="resultMenuButton" class="secondary-button" type="button">Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="overlay pause-overlay is-hidden" aria-labelledby="pauseTitle" aria-hidden="true">
+      <div class="panel pause-panel" role="dialog" aria-modal="true">
+        <div class="pause-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 4.5v15M17 4.5v15"></path></svg>
+        </div>
+        <p class="eyebrow">Circuito em espera</p>
+        <h2 id="pauseTitle">Jogo pausado</h2>
+        <p class="pause-copy">A física está congelada. Retome quando estiver pronto para cortar o próximo cabo.</p>
+        <div class="result-actions">
+          <button id="resumeButton" class="primary-button" type="button">Retomar jogo</button>
+          <button id="fullscreenButton" class="secondary-button" type="button">Sair da tela cheia</button>
+          <button id="pauseMenuButton" class="secondary-button" type="button">Voltar ao menu</button>
         </div>
       </div>
     </section>
@@ -1280,6 +1511,15 @@
       const resultTitle = document.getElementById("resultTitle");
       const resultCopy = document.getElementById("resultCopy");
       const nextButton = document.getElementById("nextButton");
+      const pauseScreen = document.getElementById("pauseScreen");
+      const pauseButton = document.getElementById("pauseButton");
+      const pauseIcon = document.getElementById("pauseIcon");
+      const resumeIcon = document.getElementById("resumeIcon");
+      const resumeButton = document.getElementById("resumeButton");
+      const fullscreenButton = document.getElementById("fullscreenButton");
+      const pauseMenuButton = document.getElementById("pauseMenuButton");
+      const progressSummary = document.getElementById("progressSummary");
+      const cableControls = document.getElementById("cableControls");
       const soundButton = document.getElementById("soundButton");
       const soundOnIcon = document.getElementById("soundOnIcon");
       const soundOffIcon = document.getElementById("soundOffIcon");
@@ -1821,12 +2061,81 @@
         updateHud();
       }
 
+      function hidePauseScreen() {
+        pauseScreen.classList.add("is-hidden");
+        pauseScreen.setAttribute("aria-hidden", "true");
+        pauseButton.setAttribute("aria-label", "Pausar jogo");
+        pauseIcon.toggleAttribute("hidden", false);
+        resumeIcon.toggleAttribute("hidden", true);
+      }
+
+      function updateFullscreenControl() {
+        const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        const supported = Boolean(
+          app.requestFullscreen || app.webkitRequestFullscreen ||
+          document.exitFullscreen || document.webkitExitFullscreen
+        );
+        fullscreenButton.hidden = !supported;
+        fullscreenButton.textContent = active ? "Sair da tela cheia" : "Entrar em tela cheia";
+        fullscreenButton.setAttribute("aria-label", active ? "Sair da tela cheia" : "Entrar em tela cheia");
+      }
+
+      function toggleFullscreen() {
+        const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        if (active) {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          try {
+            const result = exit === document.exitFullscreen
+              ? exit.call(document)
+              : exit.call(document);
+            Promise.resolve(result).then(updateFullscreenControl).catch(updateFullscreenControl);
+          } catch {
+            // Sair da tela cheia depende do navegador e continua sendo opcional.
+          }
+        } else {
+          requestGameFullscreen();
+        }
+        updateFullscreenControl();
+      }
+
+      function pauseGame({ focus = true } = {}) {
+        if (phase !== "playing" || manualPaused) return;
+        manualPaused = true;
+        hideHint();
+        pauseScreen.classList.remove("is-hidden");
+        pauseScreen.setAttribute("aria-hidden", "false");
+        pauseButton.setAttribute("aria-label", "Retomar jogo");
+        pauseIcon.toggleAttribute("hidden", true);
+        resumeIcon.toggleAttribute("hidden", false);
+        announce("Jogo pausado.");
+        if (focus) setTimeout(() => {
+          if (manualPaused) resumeButton.focus({ preventScroll: true });
+        }, 24);
+      }
+
+      function resumeGame() {
+        if (phase !== "playing" || !manualPaused) return;
+        manualPaused = false;
+        hidePauseScreen();
+        lastFrame = performance.now();
+        accumulator = 0;
+        canvas.focus({ preventScroll: true });
+        announce("Jogo retomado.");
+      }
+
+      function togglePause() {
+        if (manualPaused) resumeGame();
+        else pauseGame();
+      }
+
       function startLevel(index = selectedLevel) {
         initAudio();
         selectedLevel = Math.max(0, Math.min(progress.unlocked, index));
         initLevel(selectedLevel);
         phase = "playing";
         manualPaused = false;
+        hidePauseScreen();
+        updateCableControls();
         menuScreen.classList.add("is-hidden");
         menuScreen.setAttribute("aria-hidden", "true");
         resultScreen.classList.add("is-hidden");
@@ -1847,7 +2156,7 @@
           const result = request === app.requestFullscreen
             ? request.call(app, { navigationUI: "hide" })
             : request.call(app);
-          result?.catch?.(() => {});
+          Promise.resolve(result).then(updateFullscreenControl).catch(updateFullscreenControl);
         } catch {
           // Fullscreen é um aprimoramento opcional; a viewport continua funcional sem ele.
         }
@@ -1864,6 +2173,8 @@
         initLevel(index);
         phase = "playing";
         manualPaused = false;
+        hidePauseScreen();
+        updateCableControls();
         resultScreen.classList.add("is-hidden");
         resultScreen.setAttribute("aria-hidden", "true");
         hud.classList.remove("is-hidden");
@@ -1875,6 +2186,8 @@
       function showMenu() {
         phase = "menu";
         manualPaused = false;
+        hidePauseScreen();
+        updateCableControls();
         selectedLevel = Math.min(progress.unlocked, levels.length - 1);
         initLevel(selectedLevel);
         buildLevelGrid();
@@ -1891,6 +2204,7 @@
       function completeLevel() {
         if (phase !== "playing") return;
         phase = "won";
+        updateCableControls();
         state.core.delivered = true;
         state.core.vx = 0;
         state.core.vy = 0;
@@ -1914,6 +2228,7 @@
       function failLevel(reason = getTheme().defaultFailure) {
         if (phase !== "playing") return;
         phase = "lost";
+        updateCableControls();
         hideHint();
         emitBurst(state.core.x, Math.min(state.core.y, WORLD_H - 25), "#ff6577", 22, 190);
         sfx("fail");
@@ -1953,6 +2268,10 @@
 
       function buildLevelGrid() {
         const theme = getTheme();
+        const earnedTotal = progress.stars.reduce((sum, stars) => sum + stars, 0);
+        const unlockedTotal = Math.min(levels.length, progress.unlocked + 1);
+        progressSummary.innerHTML = `<span><strong>${earnedTotal}/${levels.length * 3}</strong> ${capitalize(theme.collectiblePlural)}</span><span><strong>${unlockedTotal}/${levels.length}</strong> níveis desbloqueados</span>`;
+        progressSummary.setAttribute("aria-label", `${earnedTotal} de ${levels.length * 3} ${theme.collectiblePlural}; ${unlockedTotal} de ${levels.length} níveis desbloqueados.`);
         levelGrid.textContent = "";
         levels.forEach((level, index) => {
           const presentation = getLevelPresentation(index);
@@ -1981,11 +2300,42 @@
       }
 
       function updateHud() {
+        const theme = getTheme();
         levelNumber.textContent = `NÍVEL ${String(currentLevel + 1).padStart(2, "0")}`;
         levelName.textContent = getLevelPresentation(currentLevel).name;
         const stars = state ? state.stars : 0;
         hudSparks.forEach((spark, index) => spark.classList.toggle("is-on", index < stars));
+        const remainingCables = state?.cables?.filter((cable) => !cable.cut).length ?? 0;
+        canvas.setAttribute("aria-label", `${theme.canvasAria} Restam ${remainingCables} ${theme.cableSingular.toLowerCase()}${remainingCables === 1 ? "" : "s"}.`);
         syncTestState();
+        updateCableControls();
+      }
+
+      function updateCableControls() {
+        const active = phase === "playing" && Boolean(state?.cables?.length);
+        cableControls.classList.toggle("is-hidden", !active);
+        if (!active) {
+          cableControls.textContent = "";
+          return;
+        }
+
+        const theme = getTheme();
+        cableControls.textContent = "";
+        state.cables.forEach((cable, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "cable-control-button";
+          button.textContent = String(index + 1);
+          button.disabled = cable.cut;
+          button.setAttribute("aria-label", cable.cut
+            ? `${theme.cableSingular} ${index + 1} já cortado`
+            : `Cortar ${theme.cableSingular.toLowerCase()} ${index + 1}`);
+          button.title = button.getAttribute("aria-label");
+          button.addEventListener("click", () => {
+            if (cutCable(index)) canvas.focus({ preventScroll: true });
+          });
+          cableControls.appendChild(button);
+        });
       }
 
       function showHint(text) {
@@ -2025,8 +2375,11 @@
           WORLD_H = VIEWPORT_PROFILES[layoutProfile].height;
           backgroundDots = createBackgroundDots(72);
           if (phase === "playing" && state) {
+            const preservePause = manualPaused;
             initLevel(currentLevel);
             manualPaused = false;
+            if (preservePause) pauseGame({ focus: false });
+            else hidePauseScreen();
           } else if (phase === "menu" && state) {
             initLevel(selectedLevel);
           }
@@ -2273,6 +2626,7 @@
         cable.cut = true;
         cable.flash = 1;
         state.cuts++;
+        updateCableControls();
         const node = state.nodes[cable.node];
         const cutPoint = point || {
           x: (node.x + state.core.x) * 0.5,
@@ -2299,7 +2653,8 @@
           if (cable.cut) return;
           const points = getCablePoints(cable);
           for (let i = 1; i < points.length; i++) {
-            if (segmentDistance(from, to, points[i - 1], points[i]) <= 10) {
+            const cutTolerance = Math.max(10, Math.min(26, 14 / Math.max(view.scale, 0.45)));
+            if (segmentDistance(from, to, points[i - 1], points[i]) <= cutTolerance) {
               const cutAt = {
                 x: (points[i - 1].x + points[i].x) * 0.5,
                 y: (points[i - 1].y + points[i].y) * 0.5
@@ -2321,7 +2676,8 @@
           if (cable.cut) return;
           const points = getCablePoints(cable);
           for (let i = 1; i < points.length; i++) {
-            if (pointSegmentDistance(point, points[i - 1], points[i]) <= 12) {
+            const cutTolerance = Math.max(12, Math.min(30, 17 / Math.max(view.scale, 0.45)));
+            if (pointSegmentDistance(point, points[i - 1], points[i]) <= cutTolerance) {
               cutCable(index, point);
               break;
             }
@@ -2428,6 +2784,7 @@
       }
 
       function render(time) {
+        time = reducedMotion ? 0 : time;
         syncTestState();
         const dpr = view.dpr;
         ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -4883,8 +5240,8 @@
         } catch {
           // O som continua funcionando mesmo sem persistência de preferência.
         }
-        soundOnIcon.hidden = muted;
-        soundOffIcon.hidden = !muted;
+        soundOnIcon.toggleAttribute("hidden", muted);
+        soundOffIcon.toggleAttribute("hidden", !muted);
         soundButton.setAttribute("aria-label", muted ? "Ativar som" : "Desativar som");
         if (!muted) {
           initAudio();
@@ -4896,6 +5253,7 @@
         if (!testMode || !state) return;
         canvas.dataset.gameState = JSON.stringify({
           phase,
+          paused: manualPaused,
           theme: themeId,
           visuals: getTheme().visuals,
           level: currentLevel,
@@ -4977,7 +5335,10 @@
       }
 
       function onKeyDown(event) {
-        if (event.key.toLowerCase() === "r") {
+        if (event.key === "Escape" || event.key.toLowerCase() === "p") {
+          if (phase === "playing") togglePause();
+          event.preventDefault();
+        } else if (event.key.toLowerCase() === "r") {
           restartLevel();
           event.preventDefault();
         } else if (event.key.toLowerCase() === "m") {
@@ -5022,17 +5383,28 @@
       window.addEventListener("orientationchange", queueViewportResize);
       window.visualViewport?.addEventListener("resize", queueViewportResize);
       window.visualViewport?.addEventListener("scroll", queueViewportResize);
-      document.addEventListener("fullscreenchange", queueViewportResize);
-      document.addEventListener("webkitfullscreenchange", queueViewportResize);
+      document.addEventListener("fullscreenchange", () => {
+        queueViewportResize();
+        updateFullscreenControl();
+      });
+      document.addEventListener("webkitfullscreenchange", () => {
+        queueViewportResize();
+        updateFullscreenControl();
+      });
       new ResizeObserver(queueViewportResize).observe(app);
       document.addEventListener("visibilitychange", () => {
         lastFrame = performance.now();
         accumulator = 0;
+        if (document.hidden && phase === "playing" && !manualPaused) pauseGame({ focus: false });
       });
 
       document.getElementById("playButton").addEventListener("click", () => startLevelFromUserGesture(selectedLevel));
       document.getElementById("restartButton").addEventListener("click", restartLevel);
       document.getElementById("menuButton").addEventListener("click", showMenu);
+      pauseButton.addEventListener("click", togglePause);
+      resumeButton.addEventListener("click", resumeGame);
+      fullscreenButton.addEventListener("click", toggleFullscreen);
+      pauseMenuButton.addEventListener("click", showMenu);
       document.getElementById("retryButton").addEventListener("click", restartLevel);
       document.getElementById("resultMenuButton").addEventListener("click", showMenu);
       document.getElementById("nextButton").addEventListener("click", () => {
@@ -5046,15 +5418,17 @@
         });
       });
 
-      soundOnIcon.hidden = muted;
-      soundOffIcon.hidden = !muted;
+      soundOnIcon.toggleAttribute("hidden", muted);
+      soundOffIcon.toggleAttribute("hidden", !muted);
       soundButton.setAttribute("aria-label", muted ? "Ativar som" : "Desativar som");
+      updateFullscreenControl();
 
       if (testMode) {
         window.__gameTest = {
           snapshot() {
             return {
               phase,
+              paused: manualPaused,
               theme: themeId,
               visuals: getTheme().visuals,
               level: currentLevel,
@@ -5099,7 +5473,7 @@
             progress.unlocked = Math.max(progress.unlocked, Math.min(levels.length - 1, index));
             selectedLevel = index;
             startLevel(index);
-            manualPaused = true;
+            pauseGame({ focus: false });
             return this.snapshot();
           },
           cutCable(index) {
@@ -5130,12 +5504,11 @@
             return this.snapshot();
           },
           pause() {
-            manualPaused = true;
+            pauseGame({ focus: false });
             return this.snapshot();
           },
           resume() {
-            manualPaused = false;
-            lastFrame = performance.now();
+            resumeGame();
             return this.snapshot();
           },
           resetProgress() {
